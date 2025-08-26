@@ -15,7 +15,7 @@ class User(Base):
     password = Column(String,nullable=False)
     phoneNumber = Column(String)
     role = Column(String,default='guest')
-    created_at = Column(DateTime,default=datetime.utcnow())
+    created_at = Column(DateTime,default=datetime.utcnow)
 
     hotel = relationship("Hotel",back_populates='owner')
     booking = relationship("Booking",back_populates='guest')
@@ -34,7 +34,7 @@ class Hotel(Base):
     city = Column(String)
     country = Column(String)
     amenities = Column(String)
-    created_at = Column(DateTime,default=datetime.utcnow())
+    created_at = Column(DateTime,default=datetime.utcnow)
 
     owner = relationship("User",back_populates='hotel')
     rooms = relationship('Room',back_populates='hotel')
@@ -55,7 +55,7 @@ class Room(Base):
     bed_type = Column(String,default='single')
     room_type = Column(String,default='standard')
     availability_status = Column(String,default='available')
-    created_at = Column(DateTime,default=datetime.utcnow())
+    created_at = Column(DateTime,default=datetime.utcnow)
 
     hotel = relationship("Hotel",back_populates='rooms')
     booking = relationship("Booking",back_populates='booked_room')
@@ -75,7 +75,7 @@ class Booking(Base):
     check_out_date = Column(Date)
     total_price = Column(Integer)
     status = Column(String,default='pending')
-    created_at = Column(DateTime,default=datetime.utcnow())
+    created_at = Column(DateTime,default=datetime.utcnow)
     is_paid = Column(Boolean, default=False)
 
     guest = relationship("User",back_populates='booking')
@@ -90,7 +90,7 @@ class RoomImage(Base):
     user_id = Column(Integer,ForeignKey('users.id'),nullable=False)
     room_id = Column(Integer,ForeignKey('rooms.id'),nullable=False)
     image_url = Column(String)
-    uploaded_at = Column(DateTime,default=datetime.utcnow())
+    uploaded_at = Column(DateTime,default=datetime.utcnow)
 
     room  = relationship('Room',back_populates='room_image')
     uploader = relationship('User')
@@ -102,7 +102,7 @@ class HotelImage(Base):
     user_id = Column(Integer,ForeignKey('users.id'),nullable=False)
     hotel_id = Column(Integer,ForeignKey('hotel.id'),nullable=False)
     image_url  = Column(String)
-    uploaded_at = Column(DateTime,default=datetime.utcnow())
+    uploaded_at = Column(DateTime,default=datetime.utcnow)
 
     hotel = relationship("Hotel",back_populates='hotel_image')
     uploader = relationship('User')
@@ -114,7 +114,7 @@ class Favourites(Base):
     guest_id = Column(Integer,ForeignKey('users.id'),nullable=False)
     room_id = Column(Integer,ForeignKey('rooms.id'),nullable=False)
 
-    created_at = Column(DateTime,default=datetime.utcnow())
+    created_at = Column(DateTime,default=datetime.utcnow)
 
     room = relationship("Room",back_populates="favourites")
     user = relationship('User',back_populates="favourites")
@@ -128,7 +128,7 @@ class Messages(Base):
     hotel_id = Column(Integer,ForeignKey('hotel.id'),nullable=False)
     room_id = Column(Integer,ForeignKey('rooms.id'),nullable=False)
     message = Column(String)
-    created_at = Column(DateTime,default=datetime.utcnow())
+    created_at = Column(DateTime,default=datetime.utcnow)
 
     user = relationship('User',back_populates='message')
     hotel = relationship('Hotel',back_populates='messages')
